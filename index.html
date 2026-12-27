@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Женщина, которая создала целый мир</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="snow"></div>
+
+    <section id="welcome" class="welcome">
+        <div class="welcome-card">
+            <div class="ornament">❦</div>
+            <p class="subtitle">ПЕРСОНАЛЬНОЕ ПОДАРОЧНОЕ ИЗДАНИЕ</p>
+            <h1>Женщина, которая<br>создала целый мир</h1>
+            <p class="description">История Динары</p>
+            <div class="ornament">✧</div>
+            <button id="openBook">Открыть свою историю</button>
+            <p class="signature">С любовью, Милена · 2027</p>
+        </div>
+    </section>
+
+    <section id="reader" hidden>
+        <header>
+            <button id="home">⌂ Главная</button>
+            <select id="contents">
+                <option value="0">Оглавление</option>
+            </select>
+            <button id="musicButton">♫ Музыка</button>
+        </header>
+
+        <div id="book" class="book">
+            <img id="leftPage" alt="Страница книги">
+            <img id="rightPage" alt="Страница книги">
+        </div>
+
+        <div class="navigation">
+            <button id="prev">❮ Назад</button>
+            <span id="pageNumber"></span>
+            <button id="next">Далее ❯</button>
+        </div>
+    </section>
+
+    <section id="final" hidden>
+        <div class="welcome-card">
+            <div class="ornament">✧ ❦ ✧</div>
+            <h1>С Новым 2027 годом,<br>тётя Динара!</h1>
+            <p>Эта книга заканчивается,<br>
+            но Ваша прекрасная история продолжается…</p>
+            <p class="signature">С любовью и благодарностью, Милена</p>
+            <button id="restart">Перечитать книгу</button>
+        </div>
+    </section>
+
+    <audio id="music" loop preload="none" src="music/melody.mp3"></audio>
+    <script src="script.js"></script>
+
+</body>
+</html>

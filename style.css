@@ -1,0 +1,493 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #65472d;
+    background: radial-gradient(
+        ellipse at center,
+        #f6e8ce,
+        #c3a47d,
+        #70533b
+    );
+    min-height: 100vh;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.welcome, #final {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.welcome-card {
+    position: relative;
+    text-align: center;
+    background: #fff5e3;
+    border: 6px double #b99a61;
+    padding: 60px 40px;
+    max-width: 760px;
+    width: 100%;
+    box-shadow: 0 15px 70px #38251566;
+    animation: appear 1.8s ease;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: normal;
+    font-style: italic;
+    line-height: 1.25;
+    margin: 25px 0;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.description {
+    font-size: 24px;
+    font-style: italic;
+}
+
+.signature {
+    margin-top: 30px;
+    font-style: italic;
+    color: #947447;
+}
+
+.ornament {
+    color: #b49459;
+    font-size: 40px;
+}
+
+button, select {
+    background: #8d6a43;
+    color: #fff5e3;
+    border: 1px solid #d3b77f;
+    border-radius: 5px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ae8a59;
+    box-shadow: 0 0 20px #e8c58a66;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#reader {
+    padding: 20px;
+    min-height: 100vh;
+    position: relative;
+}
+
+header, .navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+}
+
+.book {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px auto;
+    max-width: 1100px;
+    perspective: 1800px;
+}
+
+.book img {
+    display: block;
+    width: 50%;
+    max-height: 75vh;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px #35241455);
+}
+
+.book img:only-child,
+.book.single img {
+    width: auto;
+    max-width: 100%;
+}
+
+.book.turn {
+    animation: pageTurn 0.65s ease;
+}
+
+#pageNumber {
+    color: #fff5e3;
+    font-size: 17px;
+}
+
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.7;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate(60px, 110vh) rotate(360deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageTurn {
+    0% { opacity: 0.3; transform: rotateY(-12deg); }
+    100% { opacity: 1; transform: rotateY(0); }
+}
+
+@media (max-width: 700px) {
+    .welcome-card {
+        padding: 35px 20px;
+    }
+
+    .book img {
+        width: 100%;
+        max-height: none;
+    }
+
+    #rightPage {
+        display: none;
+    }
+
+    #reader {
+        padding: 8px;
+    }
+
+    button, select {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+}
+
+/* ===== ВИНТАЖНОЕ ОФОРМЛЕНИЕ ===== */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #a18358 0%,
+            #59402a 45%,
+            #21160f 100%
+        );
+    background-attachment: fixed;
+}
+
+/* Декоративная рамка экрана */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 12px;
+    border: 1px solid #d5b77b55;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* Главная страница и поздравление */
+
+.welcome-card {
+    background: radial-gradient(
+        ellipse at center,
+        #fff8eb,
+        #ebd5ae
+    );
+    border: 8px double #b08a4d;
+    outline: 1px solid #d6b77d;
+    outline-offset: 7px;
+    border-radius: 3px;
+    box-shadow:
+        0 0 80px #e6b96c33,
+        0 25px 90px #00000088,
+        inset 0 0 45px #a77b3933;
+}
+
+.welcome-card::before,
+.welcome-card::after {
+    content: "❦";
+    position: absolute;
+    color: #b08a4d;
+    font-size: 55px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.welcome-card::before {
+    top: 8px;
+    left: 12px;
+}
+
+.welcome-card::after {
+    bottom: 8px;
+    right: 12px;
+    transform: rotate(180deg);
+}
+
+h1 {
+    color: #5c3921;
+    text-shadow: 0 2px 2px #caa87344;
+}
+
+.subtitle {
+    letter-spacing: 4px;
+    color: #99713d;
+}
+
+/* Роскошные кнопки */
+
+button, select {
+    background: linear-gradient(
+        135deg,
+        #896338,
+        #4d321d
+    );
+    border: 1px solid #c5a36b;
+    color: #fff3dc;
+    border-radius: 4px;
+    box-shadow:
+        0 4px 12px #00000033,
+        inset 0 1px 1px #ffffff22;
+}
+
+button:hover {
+    background: linear-gradient(
+        135deg,
+        #b28a50,
+        #75502b
+    );
+    box-shadow: 0 0 25px #e4bb6d55;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    transform: none;
+}
+
+select option {
+    background: #503723;
+    color: #fff3dc;
+}
+
+#openBook, #restart {
+    padding: 17px 35px;
+    letter-spacing: 1px;
+    font-size: 17px;
+}
+
+/* Оформление открытой книги */
+
+.book {
+    gap: 0;
+    filter: drop-shadow(
+        0 18px 22px #00000066
+    );
+}
+
+.book img {
+    border: 1px solid #bca173;
+    filter: none;
+    max-height: 75vh;
+}
+
+.book:not(.single) #leftPage {
+    border-radius: 3px 0 0 3px;
+}
+
+.book:not(.single) #rightPage {
+    border-radius: 0 3px 3px 0;
+}
+
+.book.single img {
+    border-radius: 3px;
+    box-shadow: 0 8px 30px #00000044;
+}
+
+/* Корешок книги */
+
+.book:not(.single) {
+    position: relative;
+}
+
+.book:not(.single)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 20px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to right,
+        transparent,
+        #40251044,
+        #40251066,
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Номера страниц */
+
+#pageNumber {
+    color: #f4d8a4;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 5px #00000066;
+}
+
+/* Плавное перелистывание */
+
+@keyframes pageTurn {
+    0% {
+        opacity: 0.3;
+        transform: rotateY(-16deg)
+                   scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateY(0deg)
+                   scale(1);
+    }
+}
+
+/* Финальное поздравление */
+
+#final .welcome-card {
+    animation: finalAppear 2s ease;
+}
+
+#final p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 700px) {
+    body::before {
+        inset: 5px;
+    }
+
+    .welcome-card {
+        padding: 40px 18px;
+        outline-offset: 3px;
+    }
+
+    .welcome-card::before,
+    .welcome-card::after {
+        font-size: 35px;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+    }
+
+    .book img {
+        max-height: none;
+    }
+
+    .book::after {
+        display: none;
+    }
+
+    #contents {
+        max-width: 90vw;
+    }
+}
+
+/* ===== ЗОЛОТИСТЫЕ ЧАСТИЦЫ ===== */
+
+.sparkle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: #ffe4a3;
+    box-shadow:
+        0 0 8px #ffd17a,
+        0 0 16px #ffbf47;
+    animation: sparkleFloat linear infinite;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    20% {
+        opacity: 0.9;
+    }
+
+    70% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(70px, -110vh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+    }
+}
